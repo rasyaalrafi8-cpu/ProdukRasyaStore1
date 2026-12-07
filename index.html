@@ -57,10 +57,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
   border:1px solid rgba(120,170,255,.22);
   box-shadow:0 30px 80px rgba(0,0,0,.7), 0 0 60px rgba(74,168,255,.16), inset 0 1px 0 rgba(255,255,255,.06);
   text-align:center;transform-style:preserve-3d;
-  transition:border-color .5s ease, box-shadow .6s ease;  /* hapus transform transition */
+  transition:border-color .5s ease, box-shadow .6s ease;
   will-change:transform}
 
-.verify-panel::before{content:"";position:absolute;inset:0;border-radius:28px;background:radial-gradient(400px 200px at 50% 0%, rgba(74,168,255,.18), transparent 70%);pointer-events:none;overflow:hidden;transition:background .6s ease}
+.verify-panel::before{content:"";position:absolute;inset:0;border-radius:28px;background:radial-gradient(400px 200px at 50% 0%, rgba(74,168,255,.18), transparent 70%);pointer-events:none;transition:background .6s ease}
 
 .verify-shield{width:76px;height:76px;margin:0 auto 22px;border-radius:22px;display:grid;place-items:center;font-size:38px;
   background:linear-gradient(135deg, rgba(74,168,255,.25), rgba(155,92,255,.2));
@@ -72,6 +72,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
 .verify-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(20px,5vw,26px);font-weight:700;letter-spacing:-.01em;margin-bottom:8px;
   background:linear-gradient(100deg,#fff,#a8c8ff);-webkit-background-clip:text;background-clip:text;color:transparent;transition:background .6s ease}
+.verify-title span{display:inline-block;will-change:transform}
 .verify-sub{font-size:14px;color:#8ea0c4;margin-bottom:32px;transition:color .6s ease}
 
 .slide-wrap{position:relative;margin-bottom:20px}
@@ -425,7 +426,7 @@ introEl.addEventListener('click', () => {
 });
 
 /* =========================================================
-   VERIFIKASI 3D — SMOOTH VERSION
+   VERIFIKASI 3D — SMOOTH + GLASS SHATTER
    ========================================================= */
 let verifyInit = false;
 
@@ -490,7 +491,6 @@ function initVerifySlider(){
 
   let dragging = false, startX = 0, currentX = 0, maxX = 0, done = false;
 
-  /* Smooth follow anim */
   const handleXTo   = gsap.quickTo(handle, 'x',          { duration: .28, ease: 'power3.out' });
   const handleRotTo = gsap.quickTo(handle, 'rotationY',  { duration: .45, ease: 'power2.out' });
   const fillTo      = gsap.quickTo(fill,   'width',      { duration: .22, ease: 'power2.out' });
@@ -551,39 +551,54 @@ function initVerifySlider(){
     const sub    = document.querySelector('.verify-sub');
     const hint   = document.querySelector('.verify-hint');
 
+    /* Pre-split title jadi huruf & sembunyikan */
+    title.innerHTML = 'Verifikasi Berhasil!'.split('').map(ch =>
+      `<span>${ch === ' ' ? '&nbsp;' : ch}</span>`
+    ).join('');
+    const titleSpans = title.querySelectorAll('span');
+    gsap.set(titleSpans, { yPercent: 120, opacity: 0 });
+
+    sub.textContent = 'Selamat datang di Rasya Store ✨';
+    gsap.set(sub, { opacity: 0, y: 8 });
+
+    hint.innerHTML = '<span class="dot-live"></span> Akses diberikan';
+    gsap.set(hint, { opacity: 0 });
+
     const tl = gsap.timeline();
 
-    /* 1. Snap handle & fill mulus */
+    /* 1. Snap handle */
     tl.to(handle, { x: maxX, rotationY: 0, scale: 1, duration: .55, ease: 'power3.out' }, 0)
       .to(fill,   { width: maxX + handle.offsetWidth, duration: .55, ease: 'power3.out' }, 0)
       .to(text,   { opacity: 0, duration: .3, ease: 'power2.out' }, 0)
 
-    /* 2. Toggle state + ganti teks */
+    /* 2. Toggle state + ratakan panel */
       .add(() => {
         panel.classList.add('verified');
         handle.innerHTML = '<span style="font-size:26px;line-height:1">✓</span>';
         shield.textContent = '✓';
-        title.textContent = 'Verifikasi Berhasil!';
-        sub.textContent = 'Selamat datang di Rasya Store ✨';
-        hint.innerHTML = '<span class="dot-live"></span> Akses diberikan';
+        gsap.to(panel, { rotationX: 0, rotationY: 0, duration: .5, ease: 'power2.out' });
       }, .5)
 
-    /* 3. Handle pop + shield spin-in */
+    /* 3. Handle pop + shield spin */
       .fromTo(handle, { scale: .6, rotate: -180 }, { scale: 1, rotate: 0, duration: .8, ease: 'back.out(2.5)' }, .5)
       .fromTo(shield, { scale: .5, rotate: -270, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: .9, ease: 'back.out(1.7)' }, .5)
 
-    /* 4. Title & sub masuk halus */
-      .fromTo([title, sub], { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: .1, ease: 'power3.out' }, .65)
+    /* 4. Letter animation */
+      .to(titleSpans, { yPercent: 0, opacity: 1, duration: .55, stagger: .028, ease: 'back.out(2)' }, .65)
 
-    /* 5. Ring burst 3x staggered */
+    /* 5. Sub fade */
+      .to(sub, { y: 0, opacity: 1, duration: .55, ease: 'power3.out' }, .95)
+      .to(hint, { opacity: 1, duration: .45, ease: 'power2.out' }, 1.1)
+
+    /* 6. Ring burst */
       .add(() => spawnRing(panel), .65)
       .add(() => spawnRing(panel), .85)
       .add(() => spawnRing(panel), 1.05)
 
-    /* 6. Confetti */
+    /* 7. Confetti */
       .add(() => createParticles(panel), .7)
 
-    /* 7. Flash hijau */
+    /* 8. Flash hijau */
       .add(() => {
         const flash = document.createElement('div');
         flash.style.cssText = 'position:fixed;inset:0;background:radial-gradient(circle,rgba(37,211,102,.5),transparent 70%);pointer-events:none;z-index:9999;';
@@ -594,12 +609,12 @@ function initVerifySlider(){
         });
       }, .65)
 
-    /* 8. Panel gentle pulse */
+    /* 9. Panel pulse */
       .to(panel, { scale: 1.025, duration: .4, ease: 'power2.out' }, .6)
       .to(panel, { scale: 1, duration: .55, ease: 'power2.inOut' }, .95)
 
-    /* 9. Jeda 1s → exit */
-      .add(() => setTimeout(revealSite, 1000), 1.9);
+    /* 10. Tunggu sebentar → SHATTER */
+      .add(() => shatterPanel(), 2.0);
   }
 }
 
@@ -628,34 +643,120 @@ function createParticles(container){
   }
 }
 
-/* Exit mulus: stagger per elemen → panel terbang */
-function revealSite(){
-  const verify = document.getElementById('verify');
+/* =========================================================
+   GLASS SHATTER — pecah panel jadi 24 shard segitiga
+   ========================================================= */
+function shatterPanel(){
   const panel  = document.querySelector('.verify-panel');
-  const title  = document.querySelector('.verify-title');
-  const sub    = document.querySelector('.verify-sub');
-  const shield = document.querySelector('.verify-shield');
-  const slide  = document.querySelector('.slide-wrap');
-  const hint   = document.querySelector('.verify-hint');
+  const verify = document.getElementById('verify');
 
-  const tl = gsap.timeline({
+  /* Kill tilt & ratakan */
+  gsap.killTweensOf(panel);
+  gsap.set(panel, { rotationX: 0, rotationY: 0, x: 0, y: 0, scale: 1 });
+
+  /* Shake dulu (impact) */
+  gsap.timeline({ onComplete: () => doShatter(panel, verify) })
+    .to(panel, { x: -5, duration: .04, ease: 'power2.inOut' })
+    .to(panel, { x: 5,  duration: .05, ease: 'power2.inOut', repeat: 1, yoyo: true })
+    .to(panel, { x: 0,  duration: .04, ease: 'power2.inOut' });
+}
+
+function doShatter(panel, verify){
+  const rect = panel.getBoundingClientRect();
+  const W = rect.width, H = rect.height;
+
+  /* Layer shard fixed di atas panel */
+  const layer = document.createElement('div');
+  layer.style.cssText = `position:fixed;left:${rect.left}px;top:${rect.top}px;
+    width:${W}px;height:${H}px;pointer-events:none;z-index:99999;perspective:1200px;`;
+  document.body.appendChild(layer);
+
+  const COLS = 4, ROWS = 3;
+  const cw = 100 / COLS, ch = 100 / ROWS;
+  const shards = [];
+
+  for (let r = 0; r < ROWS; r++){
+    for (let c = 0; c < COLS; c++){
+      const x1 = c * cw, y1 = r * ch;
+      const x2 = (c + 1) * cw, y2 = (r + 1) * ch;
+
+      const tris = [
+        `${x1}% ${y1}%, ${x2}% ${y1}%, ${x1}% ${y2}%`,
+        `${x2}% ${y1}%, ${x2}% ${y2}%, ${x1}% ${y2}%`
+      ];
+
+      tris.forEach(poly => {
+        const outer = document.createElement('div');
+        outer.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;
+          will-change:transform,opacity;backface-visibility:hidden;transform-style:preserve-3d;`;
+
+        const shard = document.createElement('div');
+        shard.style.cssText = `position:absolute;inset:0;clip-path:polygon(${poly});`;
+
+        const clone = panel.cloneNode(true);
+        clone.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;
+          margin:0;pointer-events:none;transition:none;transform:none;animation:none;`;
+        clone.querySelectorAll('*').forEach(el => {
+          el.style.animation = 'none';
+          el.style.transition = 'none';
+        });
+
+        shard.appendChild(clone);
+        outer.appendChild(shard);
+        layer.appendChild(outer);
+
+        const cxPx = ((x1 + x2) / 2 / 100) * W;
+        const cyPx = ((y1 + y2) / 2 / 100) * H;
+        shards.push({ el: outer, cx: cxPx, cy: cyPx });
+      });
+    }
+  }
+
+  /* Sembunyikan panel asli */
+  panel.style.visibility = 'hidden';
+
+  /* Animasi pecahan terbang radial + putar 3D */
+  const cxC = W / 2, cyC = H / 2;
+  shards.forEach(({ el, cx, cy }) => {
+    const dx = cx - cxC;
+    const dy = cy - cyC;
+    const angle = Math.atan2(dy, dx);
+    const dist = 220 + Math.random() * 300;
+
+    const flyX = Math.cos(angle) * dist + (Math.random() - .5) * 120;
+    const flyY = Math.sin(angle) * dist + 100 + Math.random() * 140;
+
+    gsap.to(el, {
+      x: flyX,
+      y: flyY,
+      rotation: (Math.random() - .5) * 360,
+      rotationY: (Math.random() - .5) * 220,
+      rotationX: (Math.random() - .5) * 140,
+      scale: .3 + Math.random() * .4,
+      opacity: 0,
+      duration: 1.1 + Math.random() * .7,
+      ease: 'power3.in',
+      delay: Math.random() * .15
+    });
+  });
+
+  /* Backdrop fade bersamaan */
+  gsap.to(verify, {
+    opacity: 0,
+    duration: 1,
+    delay: .3,
+    ease: 'power2.inOut',
     onComplete: () => {
       verify.style.display = 'none';
+      layer.remove();
       document.body.style.overflow = '';
       if (lenis) lenis.start();
       startSite();
     }
   });
 
-  tl.to(hint,  { opacity: 0, y: -8, duration: .35, ease: 'power2.in' }, 0)
-    .to(slide, { opacity: 0, y: 12, scale: .96, duration: .45, ease: 'power2.in' }, .06)
-    .to([title, sub], { opacity: 0, y: -12, duration: .45, stagger: .06, ease: 'power2.in' }, .12)
-    .to(shield, { scale: .5, opacity: 0, rotate: -45, duration: .5, ease: 'back.in(1.5)' }, .18)
-    .to(panel, {
-      scale: .86, y: -55, rotationX: 22, opacity: 0,
-      duration: .75, ease: 'power3.inOut'
-    }, .24)
-    .to(verify, { opacity: 0, duration: .85, ease: 'power2.inOut' }, .5);
+  /* Safety cleanup */
+  setTimeout(() => { if (layer.parentNode) layer.remove(); }, 2600);
 }
 
 /* LENIS */
