@@ -275,7 +275,7 @@ footer b{color:#9db9e8}
   </div>
 
   <div class="hero-badge"><i></i> Online 24 Jam · Proses Otomatis</div>
-  <h1 class="hero-title" id="heroTitle">Suntik All Ssosmed <span class="grad"></span></h1>
+  <h1 class="hero-title" id="heroTitle">Suntik All Sosmed <span class="grad"></span></h1>
   <p class="hero-sub">Likes, views, followers Instagram — TikTok — WhatsApp Channel. Harga murah, proses cepat, kualitas real. Pesan langsung via WhatsApp, tanpa ribet.</p>
   <div class="hero-actions">
     <a href="#sosmed" class="btn btn-primary">Lihat Layanan</a>
@@ -285,8 +285,8 @@ footer b{color:#9db9e8}
 
 <div class="ticker">
   <div class="ticker-track">
-    <span>⚡ <b>LIKES IG</b> ⚡ <b>VIEWS IG</b> ⚡ <b>FOLLOWERS IG</b> ⚡ <b>LIKES TIKTOK</b> ⚡ <b>VIEWS TIKTOK</b> ⚡ <b>FOLLOWERS TIKTOK</b> ⚡ <b>PENGIKUT SALURAN WA</b> ⚡ <b>JASA WEBSITE</b> ⚡ <b>JASA REBIND</b> ⚡</span>
-    <span>⚡ <b>LIKES IG</b> ⚡ <b>VIEWS IG</b> ⚡ <b>FOLLOWERS IG</b> ⚡ <b>LIKES TIKTOK</b> ⚡ <b>VIEWS TIKTOK</b> ⚡ <b>FOLLOWERS TIKTOK</b> ⚡ <b>PENGIKUT SALURAN WA</b> ⚡ <b>JASA WEBSITE</b> ⚡ <b>JASA REBIND</b> ⚡</span>
+    <span>⚡ <b>LIKES IG</b> ⚡ <b>VIEWS IG</b> ⚡ <b>FOLLOWERS IG</b> ⚡ <b>LIKES TIKTOK</b> ⚡ <b>VIEWS TIKTOK</b> ⚡ <b>FOLLOWERS TIKTOK</b> ⚡ <b>PENGIKUT SALURAN WA</b> ⚡ <b>JASA WEBSITE</b> ⚡ <b>JASA REBIND</b> ⚡ <b>MURID SUNTIK ALL SOSMED</b> ⚡</span>
+    <span>⚡ <b>LIKES IG</b> ⚡ <b>VIEWS IG</b> ⚡ <b>FOLLOWERS IG</b> ⚡ <b>LIKES TIKTOK</b> ⚡ <b>VIEWS TIKTOK</b> ⚡ <b>FOLLOWERS TIKTOK</b> ⚡ <b>PENGIKUT SALURAN WA</b> ⚡ <b>JASA WEBSITE</b> ⚡ <b>JASA REBIND</b> ⚡ <b>MURID SUNTIK ALL SOSMED</b> ⚡</span>
   </div>
 </div>
 
@@ -306,7 +306,7 @@ footer b{color:#9db9e8}
     <div class="sec-head">
       <span class="sec-kicker">Layanan Tambahan</span>
       <h2 class="sec-title split">List  <span </span>Lainnya</h2>
-      <p class="sec-desc">Bukan cuma suntik sosmed — kami juga menyediakan jasa website dan rebind.</p>
+      <p class="sec-desc">Bukan cuma suntik sosmed — kami juga menyediakan jasa website, rebind, dan kelas murid suntik.</p>
     </div>
     <div class="grid" id="jasaGrid"></div>
   </div>
@@ -360,7 +360,8 @@ const SOSMED = [
 ];
 const JASA = [
   {title:'JASA BUAT WEBSITE',icon:'🌐',accent:'#4aa8ff',desc:'Website Payment Dan Website Store.',price:7000,label:'BUAT WEBSITE'},
-  {title:'JASA REBIND',icon:'🔗',accent:'#9b5cff',desc:'',price:5000,label:'REBIND'}
+  {title:'JASA REBIND',icon:'🔗',accent:'#9b5cff',desc:'',price:5000,label:'REBIND'},
+  {title:'MURID SUNTIK ALL SOSMED',icon:'🎓',accent:'#ffb547',desc:'Jadi murid & pelajari cara suntik all sosmed.',price:10000,label:'MURID SUNTIK ALL SOSMED'}
 ];
 
 const rupiah = n => 'Rp' + n.toLocaleString('id-ID');
@@ -551,7 +552,6 @@ function initVerifySlider(){
     const sub    = document.querySelector('.verify-sub');
     const hint   = document.querySelector('.verify-hint');
 
-    /* Pre-split title jadi huruf & sembunyikan */
     title.innerHTML = 'Verifikasi Berhasil!'.split('').map(ch =>
       `<span>${ch === ' ' ? '&nbsp;' : ch}</span>`
     ).join('');
@@ -566,12 +566,10 @@ function initVerifySlider(){
 
     const tl = gsap.timeline();
 
-    /* 1. Snap handle */
     tl.to(handle, { x: maxX, rotationY: 0, scale: 1, duration: .55, ease: 'power3.out' }, 0)
       .to(fill,   { width: maxX + handle.offsetWidth, duration: .55, ease: 'power3.out' }, 0)
       .to(text,   { opacity: 0, duration: .3, ease: 'power2.out' }, 0)
 
-    /* 2. Toggle state + ratakan panel */
       .add(() => {
         panel.classList.add('verified');
         handle.innerHTML = '<span style="font-size:26px;line-height:1">✓</span>';
@@ -579,26 +577,20 @@ function initVerifySlider(){
         gsap.to(panel, { rotationX: 0, rotationY: 0, duration: .5, ease: 'power2.out' });
       }, .5)
 
-    /* 3. Handle pop + shield spin */
       .fromTo(handle, { scale: .6, rotate: -180 }, { scale: 1, rotate: 0, duration: .8, ease: 'back.out(2.5)' }, .5)
       .fromTo(shield, { scale: .5, rotate: -270, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: .9, ease: 'back.out(1.7)' }, .5)
 
-    /* 4. Letter animation */
       .to(titleSpans, { yPercent: 0, opacity: 1, duration: .55, stagger: .028, ease: 'back.out(2)' }, .65)
 
-    /* 5. Sub fade */
       .to(sub, { y: 0, opacity: 1, duration: .55, ease: 'power3.out' }, .95)
       .to(hint, { opacity: 1, duration: .45, ease: 'power2.out' }, 1.1)
 
-    /* 6. Ring burst */
       .add(() => spawnRing(panel), .65)
       .add(() => spawnRing(panel), .85)
       .add(() => spawnRing(panel), 1.05)
 
-    /* 7. Confetti */
       .add(() => createParticles(panel), .7)
 
-    /* 8. Flash hijau */
       .add(() => {
         const flash = document.createElement('div');
         flash.style.cssText = 'position:fixed;inset:0;background:radial-gradient(circle,rgba(37,211,102,.5),transparent 70%);pointer-events:none;z-index:9999;';
@@ -609,11 +601,9 @@ function initVerifySlider(){
         });
       }, .65)
 
-    /* 9. Panel pulse */
       .to(panel, { scale: 1.025, duration: .4, ease: 'power2.out' }, .6)
       .to(panel, { scale: 1, duration: .55, ease: 'power2.inOut' }, .95)
 
-    /* 10. Tunggu sebentar → SHATTER */
       .add(() => shatterPanel(), 2.0);
   }
 }
@@ -650,11 +640,9 @@ function shatterPanel(){
   const panel  = document.querySelector('.verify-panel');
   const verify = document.getElementById('verify');
 
-  /* Kill tilt & ratakan */
   gsap.killTweensOf(panel);
   gsap.set(panel, { rotationX: 0, rotationY: 0, x: 0, y: 0, scale: 1 });
 
-  /* Shake dulu (impact) */
   gsap.timeline({ onComplete: () => doShatter(panel, verify) })
     .to(panel, { x: -5, duration: .04, ease: 'power2.inOut' })
     .to(panel, { x: 5,  duration: .05, ease: 'power2.inOut', repeat: 1, yoyo: true })
@@ -665,7 +653,6 @@ function doShatter(panel, verify){
   const rect = panel.getBoundingClientRect();
   const W = rect.width, H = rect.height;
 
-  /* Layer shard fixed di atas panel */
   const layer = document.createElement('div');
   layer.style.cssText = `position:fixed;left:${rect.left}px;top:${rect.top}px;
     width:${W}px;height:${H}px;pointer-events:none;z-index:99999;perspective:1200px;`;
@@ -712,10 +699,8 @@ function doShatter(panel, verify){
     }
   }
 
-  /* Sembunyikan panel asli */
   panel.style.visibility = 'hidden';
 
-  /* Animasi pecahan terbang radial + putar 3D */
   const cxC = W / 2, cyC = H / 2;
   shards.forEach(({ el, cx, cy }) => {
     const dx = cx - cxC;
@@ -740,7 +725,6 @@ function doShatter(panel, verify){
     });
   });
 
-  /* Backdrop fade bersamaan */
   gsap.to(verify, {
     opacity: 0,
     duration: 1,
@@ -755,7 +739,6 @@ function doShatter(panel, verify){
     }
   });
 
-  /* Safety cleanup */
   setTimeout(() => { if (layer.parentNode) layer.remove(); }, 2600);
 }
 
@@ -906,7 +889,7 @@ function startSite(){
   const sosmedGrid = document.getElementById('sosmedGrid');
   const jasaGrid   = document.getElementById('jasaGrid');
   showSkeletons(sosmedGrid, 6);
-  showSkeletons(jasaGrid, 2);
+  showSkeletons(jasaGrid, 3);
 
   setTimeout(() => {
     renderAll();
