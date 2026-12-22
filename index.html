@@ -285,8 +285,8 @@ footer b{color:#9db9e8}
 
 <div class="ticker">
   <div class="ticker-track">
-    <span>⚡ <b>LIKES IG</b> ⚡ <b>VIEWS IG</b> ⚡ <b>FOLLOWERS IG</b> ⚡ <b>LIKES TIKTOK</b> ⚡ <b>VIEWS TIKTOK</b> ⚡ <b>FOLLOWERS TIKTOK</b> ⚡ <b>PENGIKUT SALURAN WA</b> ⚡ <b>JASA WEBSITE</b> ⚡ <b>JASA REBIND</b> ⚡ <b>MURID SUNTIK ALL SOSMED</b> ⚡</span>
-    <span>⚡ <b>LIKES IG</b> ⚡ <b>VIEWS IG</b> ⚡ <b>FOLLOWERS IG</b> ⚡ <b>LIKES TIKTOK</b> ⚡ <b>VIEWS TIKTOK</b> ⚡ <b>FOLLOWERS TIKTOK</b> ⚡ <b>PENGIKUT SALURAN WA</b> ⚡ <b>JASA WEBSITE</b> ⚡ <b>JASA REBIND</b> ⚡ <b>MURID SUNTIK ALL SOSMED</b> ⚡</span>
+    <span>⚡ <b>LIKES IG</b> ⚡ <b>VIEWS IG</b> ⚡ <b>FOLLOWERS IG</b> ⚡ <b>LIKES TIKTOK</b> ⚡ <b>VIEWS TIKTOK</b> ⚡ <b>FOLLOWERS TIKTOK</b> ⚡ <b>PENGIKUT SALURAN WA</b> ⚡ <b>JASA WEBSITE</b> ⚡ <b>JASA REBIND</b> ⚡ <b>MURID SUNTIK ALL SOSMED</b> ⚡ <b>JASA BUAT VIDEO ANIMASI</b> ⚡ <b>SKILL ANIMASI</b> ⚡ <b>MURID VIDIO ANIMASI</b> ⚡</span>
+    <span>⚡ <b>LIKES IG</b> ⚡ <b>VIEWS IG</b> ⚡ <b>FOLLOWERS IG</b> ⚡ <b>LIKES TIKTOK</b> ⚡ <b>VIEWS TIKTOK</b> ⚡ <b>FOLLOWERS TIKTOK</b> ⚡ <b>PENGIKUT SALURAN WA</b> ⚡ <b>JASA WEBSITE</b> ⚡ <b>JASA REBIND</b> ⚡ <b>MURID SUNTIK ALL SOSMED</b> ⚡ <b>JASA BUAT VIDEO ANIMASI</b> ⚡ <b>SKILL ANIMASI</b> ⚡ <b>MURID VIDIO ANIMASI</b> ⚡</span>
   </div>
 </div>
 
@@ -306,7 +306,7 @@ footer b{color:#9db9e8}
     <div class="sec-head">
       <span class="sec-kicker">Layanan Tambahan</span>
       <h2 class="sec-title split">List  <span </span>Lainnya</h2>
-      <p class="sec-desc">Bukan cuma suntik sosmed — kami juga menyediakan jasa website, rebind, dan kelas murid suntik.</p>
+      <p class="sec-desc">Bukan cuma suntik sosmed — kami juga menyediakan jasa website, rebind, kelas murid suntik, hingga animasi video.</p>
     </div>
     <div class="grid" id="jasaGrid"></div>
   </div>
@@ -361,7 +361,10 @@ const SOSMED = [
 const JASA = [
   {title:'JASA BUAT WEBSITE',icon:'🌐',accent:'#4aa8ff',desc:'Website Payment Dan Website Store.',price:7000,label:'BUAT WEBSITE'},
   {title:'JASA REBIND',icon:'🔗',accent:'#9b5cff',desc:'',price:5000,label:'REBIND'},
-  {title:'MURID SUNTIK ALL SOSMED',icon:'🎓',accent:'#ffb547',desc:'Jadi murid & pelajari cara suntik all sosmed.',price:10000,label:'MURID SUNTIK ALL SOSMED'}
+  {title:'MURID SUNTIK ALL SOSMED',icon:'🎓',accent:'#ffb547',desc:'Jadi murid & pelajari cara suntik all sosmed.',price:10000,label:'MURID SUNTIK ALL SOSMED'},
+  {title:'JASA BUAT VIDEO ANIMASI',icon:'🎬',accent:'#ff5c8a',desc:'Pembuatan video animasi sesuai request, hasil rapi & profesional.',price:5000,label:'BUAT VIDEO ANIMASI'},
+  {title:'SKILL ANIMASI',icon:'✨',accent:'#00e0c6',desc:'Skill animasi siap pakai untuk kebutuhan kontenmu.',price:6000,label:'SKILL ANIMASI'},
+  {title:'MURID VIDIO ANIMASI',icon:'🎥',accent:'#9b5cff',desc:'Jadi murid & pelajari cara membuat video animasi dari nol.',price:7000,label:'MURID VIDIO ANIMASI'}
 ];
 
 const rupiah = n => 'Rp' + n.toLocaleString('id-ID');
@@ -889,7 +892,7 @@ function startSite(){
   const sosmedGrid = document.getElementById('sosmedGrid');
   const jasaGrid   = document.getElementById('jasaGrid');
   showSkeletons(sosmedGrid, 6);
-  showSkeletons(jasaGrid, 3);
+  showSkeletons(jasaGrid, 6);
 
   setTimeout(() => {
     renderAll();
