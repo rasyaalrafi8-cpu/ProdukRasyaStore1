@@ -36,69 +36,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .face.right{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.face.left{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
 .face.top{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.face.bottom{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
 
-/* ============ INTRO PS2 — SMOOTH ============ */
-#intro{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 40%, #0a1428 0%, #02040a 60%, #000 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
-#intro::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px);pointer-events:none;animation:scan 8s linear infinite;z-index:5}
+/* ============ INTRO PS2 — CANVAS 2D SMOOTH ============ */
+#intro{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+#intro::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);pointer-events:none;animation:scan 8s linear infinite;z-index:5}
 @keyframes scan{to{transform:translateY(3px)}}
 
+#introCanvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block;z-index:1}
+
 .intro-fade{position:absolute;inset:0;background:#000;z-index:50;pointer-events:none;will-change:opacity}
-
-.intro-scene{position:absolute;inset:0;perspective:1000px;perspective-origin:50% 45%;overflow:hidden;will-change:opacity}
-.intro-scene::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%, transparent 40%, rgba(0,0,0,.85) 100%);pointer-events:none;z-index:4}
-
-.intro-grid{position:absolute;left:50%;top:55%;width:2400px;height:2400px;margin-left:-1200px;background-image:
-  linear-gradient(rgba(74,168,255,.22) 1px, transparent 1px),
-  linear-gradient(90deg, rgba(74,168,255,.22) 1px, transparent 1px);
-  background-size:70px 70px;
-  transform:rotateX(-75deg);transform-origin:center top;
-  mask-image:radial-gradient(ellipse at 50% 30%, #000 0%, transparent 65%);
-  -webkit-mask-image:radial-gradient(ellipse at 50% 30%, #000 0%, transparent 65%);
-  opacity:0;pointer-events:none;will-change:opacity}
-
-.intro-glow{position:absolute;left:50%;top:56%;width:900px;height:320px;margin-left:-450px;margin-top:-160px;
-  background:radial-gradient(ellipse at center, rgba(74,168,255,.45) 0%, rgba(155,92,255,.2) 40%, transparent 72%);
-  filter:blur(30px);opacity:0;pointer-events:none;z-index:1;will-change:opacity}
-
-.intro-rings{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:2}
-.ring{position:absolute;left:0;top:0;width:140px;height:140px;margin-left:-70px;margin-top:-70px;
-  border:2px solid rgba(74,168,255,.7);border-radius:50%;
-  box-shadow:0 0 24px rgba(74,168,255,.6), inset 0 0 24px rgba(74,168,255,.35);
-  opacity:0;will-change:transform,opacity}
-
-.intro-beams{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-.beam{position:absolute;left:0;right:0;height:3px;
-  background:linear-gradient(90deg, transparent, #4aa8ff 20%, #9b5cff 50%, #ff4ecd 80%, transparent);
-  box-shadow:0 0 16px #4aa8ff, 0 0 32px rgba(74,168,255,.6), 0 0 56px rgba(155,92,255,.4);
-  opacity:0;transform:scaleX(0);transform-origin:left center;will-change:transform,opacity}
-.beam:nth-child(1){top:22%}
-.beam:nth-child(2){top:46%}
-.beam:nth-child(3){top:70%}
-
-.ps2-towers{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.cube-wrap{position:absolute;left:0;top:0;transform-style:preserve-3d}
-.tower-cube{position:absolute;width:var(--s);height:var(--s);left:calc(var(--s)/-2);top:calc(var(--s)/-2);
-  transform-style:preserve-3d;will-change:transform}
-.t-face{position:absolute;inset:0;border:1px solid rgba(90,180,255,.65);
-  background:linear-gradient(135deg, rgba(60,140,255,.22), rgba(155,92,255,.1));
-  box-shadow:inset 0 0 20px rgba(70,160,255,.45), 0 0 14px rgba(70,160,255,.18);
-  border-radius:4px;backface-visibility:hidden}
-.t-face.front {transform:translateZ(calc(var(--s)/2))}
-.t-face.back  {transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
-.t-face.right {transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
-.t-face.left  {transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
-.t-face.top   {transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
-.t-face.bottom{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
-
-.intro-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
-.particle{position:absolute;width:2px;height:2px;border-radius:50%;background:#4aa8ff;
-  box-shadow:0 0 6px #4aa8ff, 0 0 14px rgba(74,168,255,.6);opacity:0;
-  animation:floatP 4.5s ease-in-out infinite;will-change:transform,opacity}
-@keyframes floatP{
-  0%{opacity:0;transform:translateY(0) scale(.4)}
-  20%{opacity:1;transform:translateY(-18px) scale(1)}
-  80%{opacity:1;transform:translateY(-80px) scale(1)}
-  100%{opacity:0;transform:translateY(-110px) scale(.4)}
-}
 
 .intro-text{position:relative;z-index:10;text-align:center;pointer-events:none;perspective:900px}
 .intro-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,8.5vw,78px);font-weight:700;
@@ -216,24 +161,9 @@ footer b{color:#9db9e8}
 </head>
 <body>
 
-<!-- ============ INTRO PS2 SMOOTH ============ -->
+<!-- ============ INTRO PS2 — CANVAS 2D ============ -->
 <div id="intro">
-  <div class="intro-scene">
-    <div class="intro-grid"></div>
-    <div class="intro-glow"></div>
-    <div class="intro-rings">
-      <div class="ring"></div>
-      <div class="ring"></div>
-      <div class="ring"></div>
-    </div>
-    <div class="intro-beams">
-      <div class="beam"></div>
-      <div class="beam"></div>
-      <div class="beam"></div>
-    </div>
-    <div class="ps2-towers" id="towers"></div>
-    <div class="intro-particles" id="particles"></div>
-  </div>
+  <canvas id="introCanvas"></canvas>
   <div class="intro-text">
     <h1 class="intro-title" id="introTitle"></h1>
     <div class="intro-line"></div>
@@ -365,144 +295,373 @@ function waLink(product, price){
 }
 
 /* =========================================================
-   PS2 INTRO — SMOOTH REBUILD
+   PS2 INTRO — CANVAS 2D (GPU COMPOSITED, 60FPS)
    ========================================================= */
-const towersEl    = document.getElementById('towers');
-const particlesEl = document.getElementById('particles');
+const introEl = document.getElementById('intro');
+const introCanvas = document.getElementById('introCanvas');
+const ctx = introCanvas.getContext('2d');
 
-/* --- Build tower formation --- */
-const TOWER_DATA = [
-  { a: 0,   r: 0,   h: 7, s: 62 },
-  { a: 0,   r: 115, h: 4, s: 50 },
-  { a: 60,  r: 115, h: 4, s: 50 },
-  { a: 120, r: 115, h: 4, s: 50 },
-  { a: 180, r: 115, h: 4, s: 50 },
-  { a: 240, r: 115, h: 4, s: 50 },
-  { a: 300, r: 115, h: 4, s: 50 },
-  { a: 30,  r: 190, h: 3, s: 40 },
-  { a: 90,  r: 190, h: 3, s: 40 },
-  { a: 150, r: 190, h: 3, s: 40 },
-  { a: 210, r: 190, h: 3, s: 40 },
-  { a: 270, r: 190, h: 3, s: 40 },
-  { a: 330, r: 190, h: 3, s: 40 }
+let DPR = 1, W = 0, H = 0;
+let cachedBg = null, cachedGlow = null;
+
+function resizeCanvas() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  introCanvas.width = W * DPR;
+  introCanvas.height = H * DPR;
+  cachedBg = null;
+  cachedGlow = null;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+/* Scene constants */
+const CAM_D = 700;      // camera distance
+const FOV = 550;        // focal length
+const BASE_Y = -140;    // floor level (Y up)
+const TURNTABLE_SPEED = (Math.PI * 2) / 32;
+
+/* Tower formation */
+const TOWERS = [
+  { a: 0,   r: 0,   h: 5, s: 55 },
+  { a: 0,   r: 125, h: 3, s: 45 },
+  { a: 60,  r: 125, h: 3, s: 45 },
+  { a: 120, r: 125, h: 3, s: 45 },
+  { a: 180, r: 125, h: 3, s: 45 },
+  { a: 240, r: 125, h: 3, s: 45 },
+  { a: 300, r: 125, h: 3, s: 45 },
+  { a: 30,  r: 210, h: 2, s: 35 },
+  { a: 90,  r: 210, h: 2, s: 35 },
+  { a: 150, r: 210, h: 2, s: 35 },
+  { a: 210, r: 210, h: 2, s: 35 },
+  { a: 270, r: 210, h: 2, s: 35 },
+  { a: 330, r: 210, h: 2, s: 35 }
 ];
-const BASE_Y = 130;
 
-TOWER_DATA.forEach(td => {
+/* Flatten into cubes */
+const CUBES = [];
+TOWERS.forEach(td => {
   const rad = td.a * Math.PI / 180;
-  const x = Math.cos(rad) * td.r;
-  const z = Math.sin(rad) * td.r;
-
-  for (let i = 0; i < td.h; i++){
-    const y = BASE_Y - i * td.s - td.s / 2;
-    const wrap = document.createElement('div');
-    wrap.className = 'cube-wrap';
-    wrap.style.transform = `translate3d(${x}px, ${y}px, ${z}px)`;
-
-    const cube = document.createElement('div');
-    cube.className = 'tower-cube';
-    cube.style.setProperty('--s', td.s + 'px');
-
-    ['front','back','right','left','top','bottom'].forEach(face => {
-      const f = document.createElement('div');
-      f.className = 't-face ' + face;
-      cube.appendChild(f);
+  const fx = Math.cos(rad) * td.r;
+  const fz = Math.sin(rad) * td.r;
+  for (let i = 0; i < td.h; i++) {
+    CUBES.push({
+      fx, fz,
+      fy: BASE_Y + i * td.s + td.s / 2,
+      s: td.s,
+      delay: 0.25 + Math.random() * 0.5,
+      dur: 1.4
     });
-
-    wrap.appendChild(cube);
-    towersEl.appendChild(wrap);
   }
 });
 
-/* --- Floating particles --- */
-for (let i = 0; i < 44; i++){
-  const p = document.createElement('div');
-  p.className = 'particle';
-  p.style.left = (Math.random() * 100) + '%';
-  p.style.top  = (30 + Math.random() * 70) + '%';
-  p.style.animationDelay    = (Math.random() * 4) + 's';
-  p.style.animationDuration = (3.5 + Math.random() * 3.5) + 's';
-  particlesEl.appendChild(p);
+/* Particles */
+const PARTICLES = [];
+for (let i = 0; i < 32; i++) {
+  PARTICLES.push({
+    x: Math.random(),
+    y: Math.random(),
+    speed: 0.015 + Math.random() * 0.03,
+    phase: Math.random() * Math.PI * 2,
+    size: 1 + Math.random() * 1.2
+  });
 }
 
-/* --- Title letters --- */
+/* Rings */
+const RINGS = [
+  { delay: 0.9,  dur: 1.8, maxR: 360 },
+  { delay: 1.15, dur: 1.8, maxR: 360 },
+  { delay: 1.4,  dur: 1.8, maxR: 360 }
+];
+
+/* Beams */
+const BEAMS = [
+  { y: 0.22, delay: 1.0,  dur: 1.4 },
+  { y: 0.46, delay: 1.15, dur: 1.4 },
+  { y: 0.70, delay: 1.3,  dur: 1.4 }
+];
+
+/* Cube geometry */
+const FACES = [
+  [4, 5, 6, 7], // front
+  [1, 0, 3, 2], // back
+  [5, 1, 2, 6], // right
+  [0, 4, 7, 3], // left
+  [7, 6, 2, 3], // top
+  [0, 1, 5, 4]  // bottom
+];
+
+const LOCAL_VERTS = [];
+for (let i = 0; i < 8; i++) {
+  LOCAL_VERTS.push([
+    (i & 1) ? 0.5 : -0.5,
+    (i & 2) ? 0.5 : -0.5,
+    (i & 4) ? 0.5 : -0.5
+  ]);
+}
+
+/* Easing */
+const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const easeCubicOut = t => 1 - Math.pow(1 - t, 3);
+const easePower2Out = t => 1 - Math.pow(1 - t, 2);
+
+/* Projection */
+function project(x, y, z) {
+  const p = FOV / (z + CAM_D);
+  return { x: W / 2 + x * p, y: H / 2 - y * p };
+}
+
+/* Draw: background */
+function drawBackground() {
+  if (!cachedBg) {
+    cachedBg = ctx.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.4, Math.max(W, H) * 0.75);
+    cachedBg.addColorStop(0, 'rgb(10, 20, 40)');
+    cachedBg.addColorStop(0.6, 'rgb(2, 4, 10)');
+    cachedBg.addColorStop(1, 'rgb(0, 0, 0)');
+  }
+  ctx.fillStyle = cachedBg;
+  ctx.fillRect(0, 0, W, H);
+}
+
+/* Draw: floor grid */
+function drawFloorGrid(alpha) {
+  if (alpha <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = alpha * 0.35;
+  ctx.strokeStyle = 'rgb(74, 168, 255)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  const gridSize = 70;
+  const range = 500;
+  for (let z = -range; z <= range; z += gridSize) {
+    const p1 = project(-range, BASE_Y, z);
+    const p2 = project(range, BASE_Y, z);
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+  }
+  for (let x = -range; x <= range; x += gridSize) {
+    const p1 = project(x, BASE_Y, -range);
+    const p2 = project(x, BASE_Y, range);
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+/* Draw: floor glow */
+function drawGlow(alpha) {
+  if (alpha <= 0) return;
+  if (!cachedGlow) {
+    const bp = project(0, BASE_Y, 0);
+    cachedGlow = ctx.createRadialGradient(bp.x, bp.y, 0, bp.x, bp.y, 420);
+    cachedGlow.addColorStop(0, 'rgba(74, 168, 255, 0.4)');
+    cachedGlow.addColorStop(0.5, 'rgba(155, 92, 255, 0.18)');
+    cachedGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  }
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = cachedGlow;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+/* Draw: energy rings */
+function drawRings(elapsed) {
+  ctx.save();
+  ctx.lineWidth = 2.5;
+  for (const ring of RINGS) {
+    const t = (elapsed - ring.delay) / ring.dur;
+    if (t <= 0 || t >= 1) continue;
+    const ease = easePower2Out(t);
+    const r = ease * ring.maxR;
+    const alpha = (1 - t) * 0.7;
+    ctx.strokeStyle = `rgba(74, 168, 255, ${alpha})`;
+    ctx.beginPath();
+    ctx.arc(W / 2, H / 2, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* Draw: light beams */
+function drawBeams(elapsed) {
+  for (const beam of BEAMS) {
+    const t = (elapsed - beam.delay) / beam.dur;
+    if (t <= 0 || t >= 1) continue;
+    const ease = easeCubicOut(clamp01(t));
+    const alpha = t < 0.6 ? ease : (1 - (t - 0.6) / 0.4) * 0.85;
+    const width = W * ease;
+    const x0 = W / 2 - width / 2;
+    const x1 = W / 2 + width / 2;
+    const grad = ctx.createLinearGradient(x0, 0, x1, 0);
+    grad.addColorStop(0, 'rgba(74, 168, 255, 0)');
+    grad.addColorStop(0.25, `rgba(74, 168, 255, ${alpha})`);
+    grad.addColorStop(0.5, `rgba(155, 92, 255, ${alpha})`);
+    grad.addColorStop(0.75, `rgba(255, 78, 205, ${alpha})`);
+    grad.addColorStop(1, 'rgba(255, 78, 205, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(x0, H * beam.y, width, 3);
+  }
+}
+
+/* Draw: particles */
+function drawParticles(elapsed) {
+  for (const p of PARTICLES) {
+    const y = ((p.y - elapsed * p.speed) % 1 + 1) % 1;
+    const x = p.x + Math.sin(elapsed * 0.5 + p.phase) * 0.02;
+    const sx = x * W;
+    const sy = y * H * 0.7 + H * 0.3;
+    const alpha = Math.sin(y * Math.PI);
+    ctx.fillStyle = `rgba(74, 168, 255, ${alpha * 0.18})`;
+    ctx.beginPath();
+    ctx.arc(sx, sy, p.size * 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = `rgba(140, 190, 255, ${alpha * 0.9})`;
+    ctx.beginPath();
+    ctx.arc(sx, sy, p.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/* Draw: single cube (glass wireframe) */
+function drawCube(cube, elapsed, cos, sin) {
+  const t = clamp01((elapsed - cube.delay) / cube.dur);
+  if (t <= 0) return;
+
+  const rise = easeCubicOut(t);
+  const riseOffset = (1 - rise) * 750;
+  const alpha = Math.min(1, t * 4);
+
+  const cx = cube.fx;
+  const cy = cube.fy - riseOffset;
+  const cz = cube.fz;
+  const s = cube.s;
+
+  const verts = new Array(8);
+  for (let i = 0; i < 8; i++) {
+    const lv = LOCAL_VERTS[i];
+    const wx = lv[0] * s + cx;
+    const wy = lv[1] * s + cy;
+    const wz = lv[2] * s + cz;
+    const rx = wx * cos + wz * sin;
+    const rz = -wx * sin + wz * cos;
+    const p = project(rx, wy, rz);
+    verts[i] = { x: p.x, y: p.y, rz };
+  }
+
+  const faceList = new Array(6);
+  for (let f = 0; f < 6; f++) {
+    const idx = FACES[f];
+    const avgZ = (verts[idx[0]].rz + verts[idx[1]].rz + verts[idx[2]].rz + verts[idx[3]].rz) * 0.25;
+    faceList[f] = { idx, avgZ };
+  }
+  faceList.sort((a, b) => b.avgZ - a.avgZ);
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 1.2;
+
+  for (const face of faceList) {
+    const idx = face.idx;
+    const v0 = verts[idx[0]];
+    const v1 = verts[idx[1]];
+    const v2 = verts[idx[2]];
+    const v3 = verts[idx[3]];
+
+    ctx.beginPath();
+    ctx.moveTo(v0.x, v0.y);
+    ctx.lineTo(v1.x, v1.y);
+    ctx.lineTo(v2.x, v2.y);
+    ctx.lineTo(v3.x, v3.y);
+    ctx.closePath();
+
+    ctx.fillStyle = 'rgba(60, 140, 255, 0.08)';
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(90, 180, 255, 0.78)';
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+/* Draw: all cubes sorted by depth */
+function drawTowers(elapsed, cos, sin) {
+  const sorted = [];
+  for (const cube of CUBES) {
+    const t = clamp01((elapsed - cube.delay) / cube.dur);
+    if (t <= 0) continue;
+    const rz = -cube.fx * sin + cube.fz * cos;
+    sorted.push({ cube, rz });
+  }
+  sorted.sort((a, b) => b.rz - a.rz);
+  for (const item of sorted) {
+    drawCube(item.cube, elapsed, cos, sin);
+  }
+}
+
+/* Main render loop */
+let startTime = 0;
+let running = false;
+let introDone = false;
+
+function render(now) {
+  if (!running) return;
+
+  const elapsed = (now - startTime) / 1000;
+  const cos = Math.cos(elapsed * TURNTABLE_SPEED);
+  const sin = Math.sin(elapsed * TURNTABLE_SPEED);
+
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  drawBackground();
+  drawFloorGrid(clamp01((elapsed - 0.4) / 1.4));
+  drawGlow(clamp01(elapsed / 1.5));
+  drawRings(elapsed);
+  drawBeams(elapsed);
+  drawParticles(elapsed);
+  drawTowers(elapsed, cos, sin);
+
+  requestAnimationFrame(render);
+}
+
+/* Title letters */
 const introTitleEl = document.getElementById('introTitle');
 introTitleEl.innerHTML = 'RASYA STORE'.split('').map(ch =>
   `<span class="l">${ch === ' ' ? '&nbsp;' : ch}</span>`
 ).join('');
 
-const introEl = document.getElementById('intro');
-let introDone = false;
+/* Start intro */
+document.body.style.overflow = 'hidden';
+startTime = performance.now();
+running = true;
+requestAnimationFrame(render);
 
-/* --- Ambient motion: turntable + gentle breathing --- */
-gsap.to('.ps2-towers', { rotationY: 360, duration: 32, repeat: -1, ease: 'none' });
-gsap.to('.ps2-towers', { y: -6, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-
-/* --- Master timeline --- */
+/* GSAP DOM timeline */
 const introTl = gsap.timeline();
 
 introTl
-  /* Fade in from black — smooth, no filter */
-  .to('.intro-fade', { opacity: 0, duration: 1.4, ease: 'power2.out' }, 0)
+  .to('.intro-fade', { opacity: 0, duration: 1.3, ease: 'power2.out' }, 0)
+  .from('.intro-title .l', {
+    y: -120, opacity: 0, rotationX: -90,
+    duration: 1.0,
+    stagger: { each: 0.04, from: 'center' },
+    ease: 'back.out(1.6)',
+    force3D: true
+  }, 1.2)
+  .to('.intro-line', { width: 240, duration: 0.9, ease: 'power3.out' }, 1.9)
+  .to('.intro-sub', { opacity: 1, duration: 0.7, ease: 'power2.out' }, 2.2)
+  .to('.intro-hint', { opacity: 1, duration: 0.5, ease: 'power2.out' }, 2.6)
+  .add(finishIntro, 3.3);
 
-  /* Environment elements ease in */
-  .to('.intro-grid', { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0.2)
-  .to('.intro-glow', { opacity: 1, duration: 1.8, ease: 'power2.out' }, 0.3)
-
-  /* Towers rise with secondary rotation — expo.out for smooth settle */
-  .fromTo('.tower-cube',
-    {
-      y: () => window.innerHeight * 0.9,
-      rotationY: () => gsap.utils.random(-180, 180),
-      rotationX: () => gsap.utils.random(-30, 30)
-    },
-    {
-      y: 0,
-      rotationY: 0,
-      rotationX: 0,
-      duration: 1.25,
-      stagger: { each: 0.017, from: 'random' },
-      ease: 'expo.out',
-      force3D: true
-    }, 0.35)
-
-  /* Light beams sweep (overlaps tower rise) */
-  .fromTo('.beam',
-    { scaleX: 0, opacity: 0 },
-    { scaleX: 1, opacity: 1, duration: 1, stagger: 0.14, ease: 'expo.out', force3D: true }, 1.0)
-  .to('.beam', { opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power2.in' }, 2.2)
-
-  /* Energy rings expand */
-  .fromTo('.ring',
-    { scale: 0, opacity: 0.85 },
-    { scale: 6, opacity: 0, duration: 2, stagger: 0.24, ease: 'expo.out', force3D: true }, 1.1)
-
-  /* Title letters drop from depth — from center, smooth back.out */
-  .from('.intro-title .l',
-    {
-      y: -120, opacity: 0, rotationX: -100,
-      duration: 1,
-      stagger: { each: 0.05, from: 'center' },
-      ease: 'back.out(1.7)',
-      force3D: true
-    }, 1.5)
-
-  /* Divider line grows */
-  .to('.intro-line', { width: 240, duration: 1, ease: 'expo.out' }, 2.15)
-
-  /* Subtitle */
-  .to('.intro-sub', { opacity: 1, duration: 0.8, ease: 'power2.out' }, 2.45)
-
-  /* Hint */
-  .to('.intro-hint', { opacity: 1, duration: 0.6, ease: 'power2.out' }, 2.75)
-
-  /* Hand off to finish */
-  .add(finishIntro, 3.6);
-
-/* --- Smooth exit --- */
-function finishIntro(){
+function finishIntro() {
   if (introDone) return;
   introDone = true;
+  running = false;
 
   gsap.to(introEl, {
     opacity: 0,
@@ -510,7 +669,6 @@ function finishIntro(){
     ease: 'power3.inOut',
     onComplete: () => {
       introEl.style.display = 'none';
-      gsap.killTweensOf('.ps2-towers');
       document.body.style.overflow = '';
       if (lenis) lenis.start();
       startSite();
@@ -518,9 +676,6 @@ function finishIntro(){
   });
 }
 
-document.body.style.overflow = 'hidden';
-
-/* --- Click to skip --- */
 introEl.addEventListener('click', () => {
   if (introDone) return;
   gsap.killTweensOf('*');
