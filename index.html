@@ -161,7 +161,6 @@ footer b{color:#9db9e8}
 </head>
 <body>
 
-<!-- ============ INTRO PS2 — CANVAS 2D ============ -->
 <div id="intro">
   <canvas id="introCanvas"></canvas>
   <div class="intro-text">
@@ -274,7 +273,7 @@ const SOSMED = [
   {title:'LIKES INSTAGRAM',icon:'❤️',accent:'#ff5c8a',items:[['100 LIKE',2000],['200 LIKE',3000],['300 LIKE',4000],['400 LIKE',5000],['500 LIKE',6000],['1.000 LIKE',11000]]},
   {title:'VIEWS INSTAGRAM',icon:'👁️',accent:'#4aa8ff',items:[['1.000 VIEW',3000],['2.000 VIEW',6000],['3.000 VIEW',8000],['5.000 VIEW',14000],['10.000 VIEW',18000]]},
   {title:'FOLLOWERS INSTAGRAM',icon:'👤',accent:'#9b5cff',items:[['100 FOLLOWERS',4000],['200 FOLLOWERS',8000],['300 FOLLOWERS',11000],['400 FOLLOWERS',13000],['500 FOLLOWERS',15000],['1.000 FOLLOWERS',28000]]},
-  {title:'LIKES TIKTOK',icon:'🎵',accent:'#ff4ecd',items:[['1.000 LIKE',3000],['2.000 LIKE',6000],['3.000 LIKE',8000],['5.000 LIKE',14000],['10.000 LIKE',18000]]},
+  {title:'LIKES TIKTOK',icon:'🎵',accent:'#ff4ecd',items:[['100 LIKE',3000],['200 LIKE',6000],['300 LIKE',8000],['500 LIKE',14000],['1.000 LIKE',18000]]},
   {title:'VIEWS TIKTOK',icon:'📈',accent:'#00e0c6',items:[['1.000 VIEW',3000],['2.000 VIEW',6000],['3.000 VIEW',8000],['5.000 VIEW',14000],['10.000 VIEW',18000]]},
   {title:'FOLLOWERS TIKTOK',icon:'🌟',accent:'#ffb547',items:[['100 FOLLOWERS',4000],['200 FOLLOWERS',8000],['300 FOLLOWERS',11000],['400 FOLLOWERS',13000],['500 FOLLOWERS',15000],['1.000 FOLLOWERS',30000]]},
   {title:'PENGIKUT SALURAN WHATSAPP',icon:'💬',accent:'#25d366',items:[['100 FOLLOWERS',4000],['200 FOLLOWERS',8000],['300 FOLLOWERS',11000],['400 FOLLOWERS',14000],['500 FOLLOWERS',17000],['1.000 FOLLOWERS',30000]]}
@@ -316,13 +315,11 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
 
-/* Scene constants */
-const CAM_D = 700;      // camera distance
-const FOV = 550;        // focal length
-const BASE_Y = -140;    // floor level (Y up)
+const CAM_D = 700;
+const FOV = 550;
+const BASE_Y = -140;
 const TURNTABLE_SPEED = (Math.PI * 2) / 32;
 
-/* Tower formation */
 const TOWERS = [
   { a: 0,   r: 0,   h: 5, s: 55 },
   { a: 0,   r: 125, h: 3, s: 45 },
@@ -339,7 +336,6 @@ const TOWERS = [
   { a: 330, r: 210, h: 2, s: 35 }
 ];
 
-/* Flatten into cubes */
 const CUBES = [];
 TOWERS.forEach(td => {
   const rad = td.a * Math.PI / 180;
@@ -356,7 +352,6 @@ TOWERS.forEach(td => {
   }
 });
 
-/* Particles */
 const PARTICLES = [];
 for (let i = 0; i < 32; i++) {
   PARTICLES.push({
@@ -368,28 +363,25 @@ for (let i = 0; i < 32; i++) {
   });
 }
 
-/* Rings */
 const RINGS = [
   { delay: 0.9,  dur: 1.8, maxR: 360 },
   { delay: 1.15, dur: 1.8, maxR: 360 },
   { delay: 1.4,  dur: 1.8, maxR: 360 }
 ];
 
-/* Beams */
 const BEAMS = [
   { y: 0.22, delay: 1.0,  dur: 1.4 },
   { y: 0.46, delay: 1.15, dur: 1.4 },
   { y: 0.70, delay: 1.3,  dur: 1.4 }
 ];
 
-/* Cube geometry */
 const FACES = [
-  [4, 5, 6, 7], // front
-  [1, 0, 3, 2], // back
-  [5, 1, 2, 6], // right
-  [0, 4, 7, 3], // left
-  [7, 6, 2, 3], // top
-  [0, 1, 5, 4]  // bottom
+  [4, 5, 6, 7],
+  [1, 0, 3, 2],
+  [5, 1, 2, 6],
+  [0, 4, 7, 3],
+  [7, 6, 2, 3],
+  [0, 1, 5, 4]
 ];
 
 const LOCAL_VERTS = [];
@@ -401,18 +393,15 @@ for (let i = 0; i < 8; i++) {
   ]);
 }
 
-/* Easing */
 const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
 const easeCubicOut = t => 1 - Math.pow(1 - t, 3);
 const easePower2Out = t => 1 - Math.pow(1 - t, 2);
 
-/* Projection */
 function project(x, y, z) {
   const p = FOV / (z + CAM_D);
   return { x: W / 2 + x * p, y: H / 2 - y * p };
 }
 
-/* Draw: background */
 function drawBackground() {
   if (!cachedBg) {
     cachedBg = ctx.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.4, Math.max(W, H) * 0.75);
@@ -424,7 +413,6 @@ function drawBackground() {
   ctx.fillRect(0, 0, W, H);
 }
 
-/* Draw: floor grid */
 function drawFloorGrid(alpha) {
   if (alpha <= 0) return;
   ctx.save();
@@ -450,7 +438,6 @@ function drawFloorGrid(alpha) {
   ctx.restore();
 }
 
-/* Draw: floor glow */
 function drawGlow(alpha) {
   if (alpha <= 0) return;
   if (!cachedGlow) {
@@ -467,7 +454,6 @@ function drawGlow(alpha) {
   ctx.restore();
 }
 
-/* Draw: energy rings */
 function drawRings(elapsed) {
   ctx.save();
   ctx.lineWidth = 2.5;
@@ -485,7 +471,6 @@ function drawRings(elapsed) {
   ctx.restore();
 }
 
-/* Draw: light beams */
 function drawBeams(elapsed) {
   for (const beam of BEAMS) {
     const t = (elapsed - beam.delay) / beam.dur;
@@ -506,7 +491,6 @@ function drawBeams(elapsed) {
   }
 }
 
-/* Draw: particles */
 function drawParticles(elapsed) {
   for (const p of PARTICLES) {
     const y = ((p.y - elapsed * p.speed) % 1 + 1) % 1;
@@ -525,7 +509,6 @@ function drawParticles(elapsed) {
   }
 }
 
-/* Draw: single cube (glass wireframe) */
 function drawCube(cube, elapsed, cos, sin) {
   const t = clamp01((elapsed - cube.delay) / cube.dur);
   if (t <= 0) return;
@@ -588,7 +571,6 @@ function drawCube(cube, elapsed, cos, sin) {
   ctx.restore();
 }
 
-/* Draw: all cubes sorted by depth */
 function drawTowers(elapsed, cos, sin) {
   const sorted = [];
   for (const cube of CUBES) {
@@ -603,7 +585,6 @@ function drawTowers(elapsed, cos, sin) {
   }
 }
 
-/* Main render loop */
 let startTime = 0;
 let running = false;
 let introDone = false;
@@ -629,19 +610,16 @@ function render(now) {
   requestAnimationFrame(render);
 }
 
-/* Title letters */
 const introTitleEl = document.getElementById('introTitle');
 introTitleEl.innerHTML = 'RASYA STORE'.split('').map(ch =>
   `<span class="l">${ch === ' ' ? '&nbsp;' : ch}</span>`
 ).join('');
 
-/* Start intro */
 document.body.style.overflow = 'hidden';
 startTime = performance.now();
 running = true;
 requestAnimationFrame(render);
 
-/* GSAP DOM timeline */
 const introTl = gsap.timeline();
 
 introTl
@@ -683,7 +661,6 @@ introEl.addEventListener('click', () => {
   finishIntro();
 });
 
-/* LENIS */
 let lenis = null;
 if (typeof Lenis !== 'undefined'){
   lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, touchMultiplier: 1.6 });
@@ -704,7 +681,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 
-/* SPLIT TEXT */
 gsap.registerPlugin(ScrollTrigger);
 
 function splitWords(el){
@@ -742,7 +718,6 @@ document.querySelectorAll('.sec-title').forEach(el => {
   });
 });
 
-/* SKELETON */
 function skeletonCard(){
   return `<div class="sk-card"><div class="sk-head"><div class="sk sk-circle"></div>
     <div style="flex:1"><div class="sk sk-line" style="width:70%"></div>
@@ -752,7 +727,6 @@ function skeletonCard(){
 }
 function showSkeletons(grid, count){ grid.innerHTML = Array.from({ length: count }, skeletonCard).join(''); }
 
-/* RENDER */
 function sosmedCardHTML(cat){
   const rows = cat.items.map(([label, price]) => `
     <div class="row">
@@ -803,7 +777,6 @@ function attachTilt(){
   });
 }
 
-/* ORDER BTN */
 document.addEventListener('click', e => {
   const btn = e.target.closest('.order-btn');
   if (!btn) return;
@@ -820,7 +793,6 @@ document.addEventListener('click', e => {
   window.open(waLink(btn.dataset.product, btn.dataset.price), '_blank', 'noopener');
 });
 
-/* START SITE */
 function startSite(){
   gsap.to('#nav', { y: 0, duration: 1, ease: 'power3.out' });
   gsap.from('#heroTitle .word-inner', { yPercent: 120, opacity: 0, duration: 1, ease: 'power4.out', stagger: .07 });
